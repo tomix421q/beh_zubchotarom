@@ -26,3 +26,6 @@ dev.db*
 /uploads
 src/lib/generated/
 .svelte-kit
+
+# Playwright MCP output (screenshots, logs)
+.playwright-mcp/
