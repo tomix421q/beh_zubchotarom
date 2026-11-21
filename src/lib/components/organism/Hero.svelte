@@ -31,7 +31,7 @@
 </script>
 
 <!-- wrap-break-word keeps a long title or heroTitle word inside the card instead of spilling out -->
-<section class="glassCard px-6 py-12 text-center wrap-break-word sm:py-16">
+<section class="glassCard px-6 py-12 text-center wrap-break-word sm:py-20">
 	<img
 		src={logoUrl}
 		alt="Logo Behu Zubrohlava"
@@ -39,27 +39,34 @@
 		height="282"
 		class="mx-auto mb-6 size-32 object-contain sm:size-40"
 	/>
-	<p class="text-sm font-semibold tracking-wide text-muted-foreground uppercase">
+	<p class="eyebrowNormalize">
 		{edition.editionNumber}. ročník
 	</p>
-	<h1 class="mt-2 text-4xl font-extrabold text-balance text-foreground sm:text-5xl">
+	<h1 class="mt-3 text-4xl font-extrabold tracking-tight text-balance text-foreground sm:text-6xl">
 		{edition.heroTitle ?? `${SITE_NAME} ${edition.year}`}
 	</h1>
-	<p class="mt-4 text-lg text-muted-foreground">{formatEventDate(edition.eventDate)}</p>
+	<p class="mt-4 text-lg text-foreground/80 sm:text-xl">{formatEventDate(edition.eventDate)}</p>
 
 	{#if isUpcoming}
-		<ul class="mt-8 grid grid-cols-4 gap-2 sm:mx-auto sm:max-w-md sm:gap-4">
-			{#each countdownUnits as unit (unit.label)}
-				<li class="rounded-lg border border-border bg-card px-2 py-3">
-					<span class="block text-2xl font-bold text-foreground tabular-nums">{unit.value}</span>
-					<span class="block text-xs text-muted-foreground">{unit.label}</span>
+		<ul class="mt-10 grid grid-cols-4 gap-2 sm:mx-auto sm:max-w-xl sm:gap-4">
+			{#each countdownUnits as unit, index (unit.label)}
+				<li class="glassTile px-2 py-4 sm:py-5">
+					<!-- The seconds tile is green, so the ticking is the thing that catches the eye -->
+					<span
+						class="block font-heading text-3xl font-bold tabular-nums sm:text-4xl {index === 3
+							? 'text-primary'
+							: 'text-foreground'}">{unit.value}</span
+					>
+					<span class="mt-1 block text-xs tracking-wide text-muted-foreground uppercase"
+						>{unit.label}</span
+					>
 				</li>
 			{/each}
 		</ul>
 	{/if}
 
 	{#if cta || actions}
-		<div class="mt-8 flex flex-wrap justify-center gap-3">
+		<div class="mt-10 flex flex-wrap justify-center gap-3">
 			{#if cta}
 				<Button
 					href={cta.href}

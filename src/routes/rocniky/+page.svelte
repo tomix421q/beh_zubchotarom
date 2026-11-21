@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { Button } from '#lib/components/ui/button/index.js';
+	import ArrowRight from '@lucide/svelte/icons/arrow-right';
 	import { SITE_NAME } from '../../lib/constants';
 	import { formatEventDate, getEventStatus } from '../../lib/utils/dateUtils';
 	import type { PageProps } from './$types';
@@ -15,37 +15,41 @@
 	<title>Všetky ročníky · {SITE_NAME}</title>
 </svelte:head>
 
-<section class="glassCard flex flex-col gap-6 p-6">
-	<h1 class="text-3xl font-bold text-foreground">Všetky ročníky</h1>
+<section class="glassCard flex flex-col gap-6 p-6 sm:p-8">
+	<h1 class="text-3xl font-bold text-foreground sm:text-4xl">Všetky ročníky</h1>
 	{#if data.editions.length === 0}
 		<p class="text-muted-foreground">Zatiaľ nie sú zverejnené žiadne ročníky.</p>
 	{:else}
-		<ul class="flex flex-col divide-y divide-border">
+		<ul class="grid gap-4 sm:grid-cols-2">
 			{#each data.editions as edition (edition.id)}
 				{@const status = getEventStatus(edition.eventDate, now)}
-				<li class="flex flex-wrap items-center justify-between gap-3 py-4">
-					<div>
-						<p class="font-semibold text-foreground">{SITE_NAME} {edition.year}</p>
-						<p class="text-sm text-muted-foreground">
-							{edition.editionNumber}. ročník ·
-							<!-- An edition that has not happened yet gets its date highlighted, so visitors spot it at once -->
-							{#if status === 'past'}
-								{formatEventDate(edition.eventDate)} (už sa konal)
-							{:else}
-								<span class="font-semibold text-primary">
-									{status === 'today' ? 'Dnes' : formatEventDate(edition.eventDate)}
-								</span>
-							{/if}
-						</p>
-					</div>
-
-					<Button
+				<li>
+					<a
 						href={resolve('/rocnik/[year]', { year: String(edition.year) })}
-						variant="outline"
-						size="sm"
+						class="glassTileLink flex h-full flex-col gap-3 p-5"
 					>
-						Zobraziť
-					</Button>
+						<div class="flex items-center justify-between gap-3">
+							<span class="eyebrowNormalize">{edition.editionNumber}. ročník</span>
+							<!-- An edition that has not happened yet gets a green badge, so visitors spot it at once -->
+							<span
+								class="rounded-full px-2.5 py-0.5 text-xs font-semibold {status === 'past'
+									? 'bg-muted text-muted-foreground'
+									: 'bg-primary text-primary-foreground'}"
+							>
+								{status === 'past' ? 'Už sa konal' : status === 'today' ? 'Dnes' : 'Pripravujeme'}
+							</span>
+						</div>
+						<p class="font-heading text-2xl font-bold text-foreground">
+							{SITE_NAME}
+							{edition.year}
+						</p>
+						<p class="text-muted-foreground">{formatEventDate(edition.eventDate)}</p>
+						<span
+							class="mt-auto inline-flex items-center gap-1 pt-2 text-sm font-medium text-primary"
+						>
+							Zobraziť ročník <ArrowRight class="size-4" />
+						</span>
+					</a>
 				</li>
 			{/each}
 		</ul>

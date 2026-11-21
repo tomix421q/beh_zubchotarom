@@ -113,7 +113,23 @@
 
 	/* Cards move up and fade in on load and on navigation; reduced-motion users get them at once */
 	.glassCard {
-		@apply rounded-xl border border-border bg-card shadow-sm backdrop-blur-md motion-safe:animate-card-reveal;
+		@apply rounded-xl border border-border bg-card shadow-lg shadow-black/20 backdrop-blur-sm motion-safe:animate-card-reveal;
+		/* A thin light edge on top makes the glass look like it has thickness */
+		box-shadow: inset 0 1px 0 0 oklch(1 0 0 / 0.12);
+	}
+
+	/* A glass tile inside a card, or a clickable one that lifts and gets a green edge on hover */
+	.glassTile {
+		@apply rounded-lg border border-border bg-card/60 transition duration-200;
+	}
+
+	.glassTileLink {
+		@apply rounded-lg border border-border bg-card/60 transition duration-200 hover:-translate-y-0.5 hover:border-primary/60 hover:bg-card motion-reduce:transition-none motion-reduce:hover:translate-y-0;
+	}
+
+	/* Small uppercase label above a heading */
+	.eyebrowNormalize {
+		@apply text-xs font-semibold tracking-[0.2em] text-primary uppercase;
 	}
 
 	/* The glass card with a solid light surface instead of the blur, so every sponsor logo reads clearly */

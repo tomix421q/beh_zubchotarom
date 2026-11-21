@@ -37,7 +37,8 @@
 				href={link.href}
 				class={cn(
 					linkClass,
-					active && 'font-semibold text-foreground underline underline-offset-4'
+					active &&
+						'font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-8'
 				)}
 				aria-current={active ? 'page' : undefined}
 				onclick={() => (isMenuOpen = false)}>{link.label}</a
@@ -46,7 +47,7 @@
 	{/each}
 {/snippet}
 
-<header class="border-b border-border bg-card backdrop-blur-md">
+<header class="sticky top-0 z-40 border-b border-border bg-card backdrop-blur-md">
 	<nav class="pageContainer flex items-center justify-between py-4">
 		<a href={resolve('/')} class="flex items-center gap-2 text-lg font-bold text-foreground">
 			<img src={logoUrl} alt="" class="size-8" />
