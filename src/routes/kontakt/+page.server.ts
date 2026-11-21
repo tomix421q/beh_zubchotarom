@@ -1,6 +1,6 @@
 import { prisma } from '../../lib/server/db';
 import { sanitizeInfoHtml } from '../../lib/server/sanitizeInfoHtml';
-import { parseMapEmbedUrl } from '../../lib/utils/googleMaps';
+import { parseMapEmbedUrl } from '../../lib/utils/mapEmbed';
 import type { PageServerLoad } from './$types';
 
 // Sanitized again on the way out, like the other editor texts

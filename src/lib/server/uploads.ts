@@ -12,6 +12,8 @@ const MAX_BYTES = 5 * 1024 * 1024;
 type UploadType = {
 	mime: string;
 	ext: string;
+	// Other MIME types browsers send for the same file, e.g. a .gpx often arrives as plain XML or octet-stream
+	alsoDeclaredAs?: string[];
 	// Checks the file's first bytes, so a renamed or spoofed file is refused even with a correct MIME type
 	matches: (bytes: Buffer) => boolean;
 };
@@ -79,7 +81,22 @@ const VIDEO_TYPE: UploadType = {
 		hasFaststartLayout(bytes)
 };
 
-const UPLOAD_TYPES = [...IMAGE_TYPES, PDF_TYPE, VIDEO_TYPE];
+// A GPX route is XML with a <gpx> root. Only the start is checked, which is enough to refuse a renamed file
+const GPX_TYPE: UploadType = {
+	mime: 'application/gpx+xml',
+	ext: 'gpx',
+	alsoDeclaredAs: ['application/octet-stream', 'application/xml', 'text/xml', ''],
+	matches: (bytes) => {
+		const start = bytes
+			.toString('utf8', 0, 2048)
+			.replace(/^\uFEFF/, '')
+			.trimStart();
+
+		return (start.startsWith('<?xml') || start.startsWith('<gpx')) && /<gpx[\s>]/.test(start);
+	}
+};
+
+const UPLOAD_TYPES = [...IMAGE_TYPES, PDF_TYPE, VIDEO_TYPE, GPX_TYPE];
 
 // Only names in this shape are served or deleted; the pattern also blocks path traversal like "../"
 const UPLOAD_NAME = new RegExp(
@@ -99,7 +116,9 @@ async function saveFile(
 	if (!(file instanceof File) || file.size === 0) return { message: messages.missing };
 	if (file.size > MAX_BYTES) return { message: messages.tooBig };
 
-	const declaredType = types.find((uploadType) => uploadType.mime === file.type);
+	const declaredType = types.find(
+		(uploadType) => uploadType.mime === file.type || uploadType.alsoDeclaredAs?.includes(file.type)
+	);
 	if (!declaredType) return { message: messages.type };
 
 	const bytes = Buffer.from(await file.arrayBuffer());
@@ -138,6 +157,15 @@ export function savePdf(file: FormDataEntryValue | null) {
 		tooBig: 'Súbor PDF môže mať najviac 5 MB.',
 		type: 'Podporovaný je len formát PDF.',
 		invalid: 'Súbor nie je platné PDF.'
+	});
+}
+
+export function saveGpx(file: FormDataEntryValue | null) {
+	return saveFile(file, [GPX_TYPE], {
+		missing: 'Vyberte súbor GPX.',
+		tooBig: 'Súbor GPX môže mať najviac 5 MB.',
+		type: 'Podporovaný je len formát GPX.',
+		invalid: 'Súbor nie je platný GPX.'
 	});
 }
 

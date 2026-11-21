@@ -16,23 +16,27 @@ import type { Actions, PageServerLoad } from './$types';
 export const load: PageServerLoad = async ({ locals }) => {
 	requireAdmin(locals);
 
-	const [editionCount, currentEdition, photoCount, sponsorCount, settings] = await Promise.all([
-		prisma.edition.count(),
-		prisma.edition.findFirst({
-			where: { isCurrent: true },
-			select: { year: true, editionNumber: true }
-		}),
-		prisma.photo.count(),
-		prisma.sponsor.count(),
-		prisma.siteSetting.findUnique({ where: { id: 1 } })
-	]);
+	const [editionCount, currentEdition, photoCount, sponsorCount, gpxCount, settings] =
+		await Promise.all([
+			prisma.edition.count(),
+			prisma.edition.findFirst({
+				where: { isCurrent: true },
+				select: { year: true, editionNumber: true }
+			}),
+			prisma.photo.count(),
+			prisma.sponsor.count(),
+			prisma.gpxFile.count(),
+			prisma.siteSetting.findUnique({ where: { id: 1 } })
+		]);
 
 	return {
 		editionCount,
 		currentEdition,
 		photoCount,
 		sponsorCount,
+		gpxCount,
 		hasAbout: Boolean(settings?.aboutHtml),
+		hasRoutesText: Boolean(settings?.routesHtml || settings?.routesMapUrl),
 		hasContact: Boolean(settings?.contactHtml || settings?.contactMapUrl)
 	};
 };

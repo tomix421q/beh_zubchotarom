@@ -1,7 +1,7 @@
 import { fail } from '@sveltejs/kit';
 import { requireAdmin } from '../../../lib/server/auth';
 import { prisma } from '../../../lib/server/db';
-import { parseMapEmbedUrl } from '../../../lib/utils/googleMaps';
+import { parseMapEmbedUrl } from '../../../lib/utils/mapEmbed';
 import { readInfoHtml } from '../../../lib/server/sanitizeInfoHtml';
 import { sweepUnusedUploads } from '../../../lib/server/uploadCleanup';
 import type { Actions, PageServerLoad } from './$types';
@@ -29,7 +29,9 @@ export const actions: Actions = {
 		const mapInput = String(formData.get('map') ?? '').trim();
 		const contactMapUrl = parseMapEmbedUrl(mapInput);
 		if (mapInput && !contactMapUrl) {
-			return fail(400, { message: 'Mapa musí byť kód na vloženie mapy z Google Maps.' });
+			return fail(400, {
+				message: 'Mapa musí byť kód na vloženie mapy z Mapy.cz alebo Google Maps.'
+			});
 		}
 
 		// The row may not exist yet on a fresh database, like with the logo

@@ -25,13 +25,16 @@ export const GET: RequestHandler = async ({ params, request }) => {
 	const upload = await statUpload(params.name);
 	if (!upload) error(404, 'Súbor sa nenašiel.');
 
-	const headers = {
+	const headers: Record<string, string> = {
 		'Content-Type': upload.mime,
 		'Cache-Control': 'public, max-age=31536000, immutable',
 		'X-Content-Type-Options': 'nosniff',
 		// Safari does not play a video from a server that does not accept ranges
 		'Accept-Ranges': 'bytes'
 	};
+
+	// A GPX route is meant to be saved to a watch or an app, so the browser downloads it instead of showing the XML
+	if (upload.mime === 'application/gpx+xml') headers['Content-Disposition'] = 'attachment';
 
 	const range = parseRange(request.headers.get('range'), upload.size);
 

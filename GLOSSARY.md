@@ -37,9 +37,13 @@ Obrázok v texte umiestnený vľavo alebo vpravo, okolo ktorého tečie text. Pl
 _Avoid_: Float, zarovnanie textu
 
 **Rozcestník**:
-Úvodná stránka administrácie `/admin` s dlaždicami vedúcimi na jednotlivé časti (Ročníky, Vzhľad, Sponzori, O nás, Kontakt).
+Úvodná stránka administrácie `/admin` s dlaždicami vedúcimi na jednotlivé časti (Ročníky, Vzhľad, Sponzori, Trasy, O nás, Kontakt).
 _Avoid_: Dashboard, prehľad
 
 **O nás**:
 Príbeh klubu a zakladateľov, jeden text spoločný pre celý web. Nie je to Kontakt (rýchle údaje a mapa) ani Info o ročníku (text jedného ročníka).
 _Avoid_: About, Klub
+
+**Trasy**:
+Stránka `/trasy` s textom, nepovinnou mapou (Mapy.cz alebo Google Maps) a súbormi GPX na stiahnutie do hodiniek. Jedna pre celý web, nie je viazaná na ročník. Súbory GPX sú plochý zoznam s názvom, popisom a poradím; vekové kategórie organizátor opíše v názve alebo v texte. Stará tabuľka `Route` (trasy ročníka) sa už nepoužíva a ostáva v databáze len kvôli produkčnej DB.
+_Avoid_: Mapa (ako názov stránky), Trasa ročníka

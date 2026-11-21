@@ -9,7 +9,7 @@ export const load: LayoutServerLoad = async ({ locals }) => {
 	const [edition, settings, sponsors] = await Promise.all([
 		prisma.edition.findFirst({
 			where: { isCurrent: true },
-			include: { routes: true, stats: { orderBy: { order: 'asc' } } }
+			include: { stats: { orderBy: { order: 'asc' } } }
 		}),
 		prisma.siteSetting.findUnique({ where: { id: 1 } }),
 		// Sponsors are shown in the navbar on every page, each row keeps the order set in the admin

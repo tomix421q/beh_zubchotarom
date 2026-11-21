@@ -62,11 +62,25 @@ model SiteSetting {
   contactHtml        String?
   // Text of the O nás page (the story of the club and its founders), written in the admin editor
   aboutHtml          String?
+  // Text of the Trasy page, written in the admin editor
+  routesHtml         String?
+  // Map embed address (Mapy.cz or Google Maps) shown above the Trasy text
+  routesMapUrl       String?
   // Google Maps embed address shown under the contact text
   contactMapUrl      String?
   // Site background: a short mp4 that plays once, and an image shown while it loads or when it cannot play
   backgroundVideoUrl String?
   backgroundImageUrl String?
+}
+
+// GPX files offered for download on the Trasy page; one list shared by all editions
+model GpxFile {
+  id          Int     @id @default(autoincrement())
+  name        String
+  description String?
+  // An uploaded file (/uploads/...) or an external https link
+  url         String
+  order       Int     @default(0)
 }
 
 // Sponsors are one global list shared by all editions
