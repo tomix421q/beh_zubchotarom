@@ -25,7 +25,7 @@ Notes:
 - Pending migrations (`prisma migrate deploy`) run on every container start. The seed is never run in production; the admin creates the first edition in `/admin`.
 - The app needs no `ORIGIN` variable. `adapter-node` takes the origin from the `Host` header and assumes `https`, which is what Coolify's proxy serves. If the site is served over plain `http`, every admin form is rejected as cross-site; set `PROTOCOL_HEADER=x-forwarded-proto` and `HOST_HEADER=x-forwarded-host` to fix that.
 - The app user has uid 1000. A named Docker volume inherits the ownership of `/data` from the image. If the storage is a bind mount owned by root, run `chown -R 1000:1000` on it, otherwise the migration cannot create the database.
-- Backups: back up the persistent storage mounted at `/data` (Coolify can schedule this).
+- Backups: the admin has a "Stiahnuť zálohu" button that downloads a `.tar.gz` with `app.db` and `uploads/`. To restore, unpack it into the persistent storage mounted at `/data` (`app.db` to `/data/app.db`, `uploads/` to `/data/uploads`). Coolify does not back up a SQLite volume by itself, so download one now and then and keep it off the server.
 
 To try the image locally:
 

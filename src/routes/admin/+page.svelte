@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { Button } from '#lib/components/ui/button/index.js';
-	import { CalendarDays, Handshake, Info, Mail, Palette, Route } from '@lucide/svelte';
+	import { CalendarDays, Download, Handshake, Info, Mail, Palette, Route } from '@lucide/svelte';
 	import { SITE_NAME } from '../../lib/constants';
 	import type { PageProps } from './$types';
 
@@ -20,9 +20,17 @@
 	<div class="flex items-center justify-between gap-4">
 		<h1 class="text-2xl font-bold">Administrácia</h1>
 
-		<form method="POST" action="?/logout">
-			<Button type="submit" variant="outline">Odhlásiť sa</Button>
-		</form>
+		<div class="flex items-center gap-2">
+			<!-- A plain link: the browser downloads the archive, no script is needed -->
+			<Button href={resolve('/admin/zaloha')} data-sveltekit-reload variant="outline">
+				<Download aria-hidden="true" />
+				Stiahnuť zálohu
+			</Button>
+
+			<form method="POST" action="?/logout">
+				<Button type="submit" variant="outline">Odhlásiť sa</Button>
+			</form>
+		</div>
 	</div>
 
 	<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
