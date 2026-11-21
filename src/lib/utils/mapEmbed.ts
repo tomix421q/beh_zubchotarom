@@ -8,7 +8,15 @@ type EmbedService = {
 const EMBED_SERVICES: EmbedService[] = [
 	{ hosts: ['www.google.com'], pathPrefixes: ['/maps/embed', '/maps/d/embed'] },
 	{
-		hosts: ['frame.mapy.cz', '.frame.mapy.cz', 'frame.mapy.com', '.frame.mapy.com'],
+		// The share dialog gives https://mapy.com/s/<id>; the older frame.mapy.* addresses are kept as well
+		hosts: [
+			'mapy.com',
+			'mapy.cz',
+			'frame.mapy.cz',
+			'.frame.mapy.cz',
+			'frame.mapy.com',
+			'.frame.mapy.com'
+		],
 		pathPrefixes: ['/s/']
 	}
 ];
