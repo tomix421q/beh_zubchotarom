@@ -17,6 +17,12 @@
   - Tlačidlá sú shadcn `Button` z `#lib/components/ui/button/index.js`. Hlavná akcia je variant `default` (zelená `primary`), sekundárna `ghost`, ikonové tlačidlá majú `size="icon"`.
   - Paleta sa berie z shadcn-svelte neutral dark (oficiálne hodnoty z dokumentácie). Brand zelená je shadcn `chart-2` (`oklch(0.696 0.17 162.48)`). Karty, sekundárne a akcentové plochy zostávajú priesvitné kvôli glass efektu.
   - Stránka je vždy tmavá: `dark` trieda je na koreňovom layoute a `dark:` varianty sa riadia touto triedou, nie systémovým režimom.
+  - **Hierarchia a akcent:** zelená `primary` je akcent, nie výplň. Používa sa len na hlavnú akciu (CTA), aktívnu položku menu, odznaky stavu (napr. „Pripravujeme“) a jeden zvýraznený prvok na sekciu (napr. sekundy v odpočte). Všetko ostatné zostáva neutrálne.
+  - **Vnorené prvky v karte:** dlaždice (odpočet, štatistiky, položky zoznamu) sú `.glassTile`, klikateľné `.glassTileLink` (zdvihnutie a zelený okraj pri hover). Malý štítok nad nadpisom je `.eyebrowNormalize`.
+  - **Typografia:** nadpisy majú `font-heading` a výrazný kontrast veľkostí (hlavný nadpis `sm:text-6xl`). Čísla, ktoré sa menia (odpočet), majú `tabular-nums`. Dátumy a podnadpisy sú `text-foreground/80`, nie `text-muted-foreground` (príliš bledé na glass).
+  - **Pohyb:** len jemný (reveal kariet, hover zdvihnutie o `0.5`). Každá animácia musí rešpektovať `prefers-reduced-motion` (`motion-safe:` / `motion-reduce:`).
+  - **Výnimka sponzori:** panel sponzorov je zámerne biely (`.sponsorsCard`), lebo logá sú robené na biely podklad a zákazník to tak chce. Nemeniť na glass.
+  - **Tailwind `@apply`:** v `theme.css` sa nedá `@apply` použiť na vlastnú triedu (napr. `.glassTile`), pravidlá sa rozpisujú znova.
 - **Tvorba nových komponentov:**
   - Komponenty organizuj podľa veľkosti do `$lib/components/[atoms,molecules,organism]`.
   - Zváž použitie čistých `$props()` verzus kompozíciu cez Svelte 5 snippets (`Snippet`, `{@render children()}`).
