@@ -3,6 +3,7 @@
 	import favicon from '#lib/assets/favicon.svg';
 	import AdminCorner from '#lib/components/organism/AdminCorner.svelte';
 	import BackgroundMedia from '#lib/components/organism/BackgroundMedia.svelte';
+	import ImageLightbox from '#lib/components/organism/ImageLightbox.svelte';
 	import Footer from '#lib/components/organism/Footer.svelte';
 	import Navbar from '#lib/components/organism/Navbar.svelte';
 	import { afterNavigate } from '$app/navigation';
@@ -43,3 +44,5 @@
 		{/if}
 	</div>
 </div>
+
+<ImageLightbox />

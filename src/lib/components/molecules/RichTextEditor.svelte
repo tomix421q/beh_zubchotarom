@@ -28,11 +28,12 @@
 		}
 	});
 
-	// Images take the full width, or float left or right of the text on wider screens
+	// Images take the full width, float left or right of the text on wider screens, or sit small in a row
 	const IMAGE_ALIGNS = [
 		{ value: 'full', label: 'Celá šírka', className: 'imgFull' },
 		{ value: 'left', label: 'Vľavo', className: 'imgLeft' },
-		{ value: 'right', label: 'Vpravo', className: 'imgRight' }
+		{ value: 'right', label: 'Vpravo', className: 'imgRight' },
+		{ value: 'small', label: 'Malý (v rade)', className: 'imgSmall' }
 	] as const;
 
 	const AlignedImage = Image.extend({
@@ -53,7 +54,7 @@
 				}
 			};
 		}
-	}).configure({ inline: false, allowBase64: false });
+	}).configure({ inline: true, allowBase64: false });
 </script>
 
 <script lang="ts">
@@ -154,15 +155,13 @@
 		}
 	}
 
-	// The file is uploaded once it has a description; the text keeps only its address
-	async function uploadImage(file: File) {
-		if (!editor) return;
+	// The file is uploaded once it has a description; the text keeps only its address.
+	// Returns false when the admin cancelled or the upload failed, so a batch stops there
+	async function uploadImage(file: File): Promise<boolean> {
+		if (!editor) return false;
 
 		const alt = askImageAlt();
-		if (alt === null) return;
-
-		uploading = true;
-		uploadError = '';
+		if (alt === null) return false;
 
 		try {
 			const body = new FormData();
@@ -172,22 +171,30 @@
 
 			if (!response.ok || !result.url) {
 				uploadError = result.message ?? 'Obrázok sa nepodarilo nahrať. Skúste sa znova prihlásiť.';
-				return;
+				return false;
 			}
 
+			// Several pictures picked at once follow each other, as the cursor stays after the last one
 			editor.chain().focus().setImage({ src: result.url, alt }).run();
+			return true;
 		} catch {
 			uploadError = 'Obrázok sa nepodarilo nahrať. Skontrolujte pripojenie.';
-		} finally {
-			uploading = false;
+			return false;
 		}
 	}
 
-	function onFilePicked(event: Event & { currentTarget: HTMLInputElement }) {
-		const file = event.currentTarget.files?.[0];
+	async function onFilePicked(event: Event & { currentTarget: HTMLInputElement }) {
+		const files = Array.from(event.currentTarget.files ?? []);
 		// Cleared so picking the same file again still triggers a change
 		event.currentTarget.value = '';
-		if (file) uploadImage(file);
+		if (files.length === 0) return;
+
+		uploading = true;
+		uploadError = '';
+		for (const file of files) {
+			if (!(await uploadImage(file))) break;
+		}
+		uploading = false;
 	}
 
 	function editImageAlt(instance: Editor) {
@@ -373,6 +380,7 @@
 	<input
 		bind:this={fileInput}
 		type="file"
+		multiple
 		accept="image/jpeg,image/png,image/webp,image/avif"
 		class="hidden"
 		onchange={onFilePicked}

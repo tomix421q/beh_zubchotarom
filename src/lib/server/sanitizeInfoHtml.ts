@@ -5,7 +5,7 @@ const UPLOADED_IMAGE_SRC = /^\/uploads\/[0-9a-f-]{36}\.(jpg|png|webp|avif)$/;
 
 // Text colours are fixed classes styled by tokens; "notice" is the older red style, kept so stored texts still show
 export const TEXT_COLOR_CLASSES = ['notice', 'textRed', 'textYellow', 'textGreen', 'textGray'];
-export const IMAGE_ALIGN_CLASSES = ['imgFull', 'imgLeft', 'imgRight'];
+export const IMAGE_ALIGN_CLASSES = ['imgFull', 'imgLeft', 'imgRight', 'imgSmall'];
 
 // Info text comes from the editor, so only the formatting the editor offers is allowed.
 // Colours and image placement come only from the classes above; inline styles are always dropped
