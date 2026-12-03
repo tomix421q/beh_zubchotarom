@@ -4,15 +4,18 @@
 	import EditionText from '#lib/components/organism/EditionText.svelte';
 	import Hero from '#lib/components/organism/Hero.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
+	import Seo from '#lib/components/atoms/Seo.svelte';
 	import { SITE_NAME } from '../../../lib/constants';
+	import { buildEditionDescription } from '../../../lib/utils/seo';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 </script>
 
-<svelte:head>
-	<title>Ročník {data.edition.year} · {SITE_NAME}</title>
-</svelte:head>
+<Seo
+	title="Ročník {data.edition.year} · {SITE_NAME}"
+	description={buildEditionDescription(data.edition)}
+/>
 <!-- The current edition is reached from the home page button, so its way back is home -->
 {#if data.edition.isCurrent}
 	<a href={resolve('/')} class="text-sm text-muted-foreground hover:text-foreground">

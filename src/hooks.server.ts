@@ -5,5 +5,12 @@ import { ADMIN_COOKIE, isValidSessionToken } from './lib/server/auth';
 export const handle: Handle = async ({ event, resolve }) => {
 	event.locals.isAdmin = isValidSessionToken(event.cookies.get(ADMIN_COOKIE), Date.now());
 
-	return resolve(event);
+	const response = await resolve(event);
+
+	// The admin (its login page included) must never show up in search results
+	if (event.url.pathname === '/admin' || event.url.pathname.startsWith('/admin/')) {
+		response.headers.set('x-robots-tag', 'noindex, nofollow');
+	}
+
+	return response;
 };

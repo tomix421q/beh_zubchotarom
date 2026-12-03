@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import ArrowRight from '@lucide/svelte/icons/arrow-right';
-	import { SITE_NAME } from '../../lib/constants';
+	import Seo from '#lib/components/atoms/Seo.svelte';
+	import { FIRST_EDITION_YEAR, SITE_NAME } from '../../lib/constants';
 	import { formatEventDate, getEventStatus } from '../../lib/utils/dateUtils';
 	import type { PageProps } from './$types';
 
@@ -11,9 +12,10 @@
 	const now = new Date();
 </script>
 
-<svelte:head>
-	<title>Všetky ročníky · {SITE_NAME}</title>
-</svelte:head>
+<Seo
+	title="Všetky ročníky · {SITE_NAME}"
+	description="Archív všetkých ročníkov bežeckých pretekov {SITE_NAME} od roku {FIRST_EDITION_YEAR} – výsledky, štatistiky a fotogalérie."
+/>
 
 <section class="glassCard flex flex-col gap-6 p-6 sm:p-8">
 	<h1 class="text-3xl font-bold text-foreground sm:text-4xl">Všetky ročníky</h1>

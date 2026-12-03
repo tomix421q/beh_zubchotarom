@@ -1,6 +1,7 @@
 <script lang="ts">
 	import MapEmbed from '#lib/components/atoms/MapEmbed.svelte';
 	import { Download } from '@lucide/svelte';
+	import Seo from '#lib/components/atoms/Seo.svelte';
 	import { SITE_NAME } from '../../lib/constants';
 	import type { PageProps } from './$types';
 
@@ -9,9 +10,10 @@
 	const isEmpty = $derived(!data.routesHtml && !data.routesMapUrl && data.gpxFiles.length === 0);
 </script>
 
-<svelte:head>
-	<title>Trasy · {SITE_NAME}</title>
-</svelte:head>
+<Seo
+	title="Trasy · {SITE_NAME}"
+	description="Trasy bežeckých pretekov {SITE_NAME} – mapa trate a GPX súbory na stiahnutie."
+/>
 
 <section class="glassCard flex flex-col gap-6 p-6">
 	<h1 class="text-3xl font-bold text-foreground">Trasy</h1>
