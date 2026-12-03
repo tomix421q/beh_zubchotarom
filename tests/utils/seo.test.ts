@@ -4,8 +4,30 @@ import {
 	buildRobotsTxt,
 	buildSitemapXml,
 	buildSportsEventJsonLd,
+	parseSiteUrl,
 	serializeJsonLd
 } from '#lib/utils/seo';
+
+describe('parseSiteUrl', () => {
+	it('keeps a bare https origin as it is', () => {
+		expect(parseSiteUrl('https://www.behzubrohlava.sk')).toBe('https://www.behzubrohlava.sk');
+	});
+
+	it('drops a trailing slash and surrounding spaces', () => {
+		expect(parseSiteUrl(' https://www.behzubrohlava.sk/ ')).toBe('https://www.behzubrohlava.sk');
+	});
+
+	it('treats an empty value as not set', () => {
+		expect(parseSiteUrl(undefined)).toBeUndefined();
+		expect(parseSiteUrl('')).toBeUndefined();
+	});
+
+	it('rejects an address without a protocol, with a path, or another scheme', () => {
+		expect(() => parseSiteUrl('www.behzubrohlava.sk')).toThrow();
+		expect(() => parseSiteUrl('https://www.behzubrohlava.sk/sk')).toThrow();
+		expect(() => parseSiteUrl('ftp://www.behzubrohlava.sk')).toThrow();
+	});
+});
 
 const origin = 'https://behzubrohlava.sk';
 

@@ -5,6 +5,34 @@ import { formatEventDate } from './dateUtils';
 export const EVENT_LOCALITY = 'Zubrohlava';
 export const EVENT_REGION = 'Orava';
 
+// The address search engines should know the site by; PUBLIC_SITE_URL overrides it
+export const PRODUCTION_SITE_URL = 'https://www.behzubrohlava.sk';
+// vite dev's default address, used when PUBLIC_SITE_URL is not set on a developer's machine
+export const DEV_SITE_URL = 'http://localhost:5173';
+
+// Accepts only a bare origin, so a typo like a path or a missing https:// fails at startup, not in Google
+export function parseSiteUrl(value: string | undefined): string | undefined {
+	const trimmed = value?.trim();
+	if (!trimmed) return undefined;
+
+	let url: URL;
+	try {
+		url = new URL(trimmed);
+	} catch {
+		throw new Error(`PUBLIC_SITE_URL must be an absolute address like ${PRODUCTION_SITE_URL}`);
+	}
+
+	if (url.protocol !== 'https:' && url.protocol !== 'http:') {
+		throw new Error('PUBLIC_SITE_URL must start with https:// or http://');
+	}
+	if (url.pathname !== '/' || url.search || url.hash) {
+		throw new Error(`PUBLIC_SITE_URL must be the site address only, like ${PRODUCTION_SITE_URL}`);
+	}
+
+	// origin never ends with a slash, so paths can be appended as they are
+	return url.origin;
+}
+
 // Public pages listed in the sitemap; edition pages are added from the database
 export const STATIC_SITEMAP_PATHS = [
 	'/',

@@ -1,9 +1,11 @@
 import { prisma } from '../../lib/server/db';
 import { buildSitemapXml } from '../../lib/utils/seo';
+import { SITE_URL } from '../../lib/utils/siteUrl';
 import type { RequestHandler } from './$types';
 
-// Built from the database, so a new edition is listed for search engines without a deploy
-export const GET: RequestHandler = async ({ url }) => {
+// Built from the database, so a new edition is listed for search engines without a deploy.
+// Not prerendered: it needs the database, which the Docker build does not have
+export const GET: RequestHandler = async () => {
 	const editions = await prisma.edition.findMany({
 		select: { year: true },
 		orderBy: { year: 'desc' }
@@ -11,7 +13,7 @@ export const GET: RequestHandler = async ({ url }) => {
 
 	return new Response(
 		buildSitemapXml(
-			url.origin,
+			SITE_URL,
 			editions.map((edition) => edition.year)
 		),
 		{

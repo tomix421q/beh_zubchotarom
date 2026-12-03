@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { page } from '$app/state';
 	import { Info } from '@lucide/svelte';
 	import Seo from '#lib/components/atoms/Seo.svelte';
 	import Hero from '#lib/components/organism/Hero.svelte';
@@ -8,12 +7,13 @@
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { DEFAULT_INFO_BUTTON_LABEL, SITE_NAME } from '../lib/constants';
 	import { buildEditionDescription, buildSportsEventJsonLd } from '../lib/utils/seo';
+	import { SITE_URL } from '../lib/utils/siteUrl';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 
 	const eventJsonLd = $derived(
-		buildSportsEventJsonLd(data.edition, page.url.origin, data.backgroundImageUrl)
+		buildSportsEventJsonLd(data.edition, SITE_URL, data.backgroundImageUrl)
 	);
 
 	// The edition text and stats live on the edition page; the button only shows when there is something to read there.

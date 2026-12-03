@@ -2,6 +2,7 @@
 	import { page } from '$app/state';
 	import { SITE_NAME } from '../../constants';
 	import { serializeJsonLd } from '../../utils/seo';
+	import { SITE_URL } from '../../utils/siteUrl';
 
 	// title is the full page title; image is a path or URL, by default the site background
 	let {
@@ -16,10 +17,11 @@
 		jsonLd?: Record<string, unknown>;
 	} = $props();
 
-	// Query strings never change the content, so the canonical address is the path alone
-	const canonicalUrl = $derived(new URL(page.url.pathname, page.url.origin).href);
+	// Query strings never change the content, so the canonical address is the path alone,
+	// always on SITE_URL whatever host or protocol the request came in on
+	const canonicalUrl = $derived(new URL(page.url.pathname, SITE_URL).href);
 	const imageUrl = $derived(
-		new URL(image ?? page.data.backgroundImageUrl ?? '/bg.jpg', page.url.origin).href
+		new URL(image ?? page.data.backgroundImageUrl ?? '/bg.jpg', SITE_URL).href
 	);
 	// Built as a string, because a literal closing script tag would end this component's own script
 	const jsonLdTag = $derived(
