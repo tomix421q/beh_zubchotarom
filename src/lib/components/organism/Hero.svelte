@@ -23,10 +23,9 @@
 	const countdown = $derived(getCountdown(edition.eventDate, currentDate));
 	const cta = $derived(getHeroCta(edition, currentDate));
 	const countdownUnits = $derived([
-		{ label: 'Dní', value: countdown.days },
-		{ label: 'Hodín', value: countdown.hours },
-		{ label: 'Minút', value: countdown.minutes },
-		{ label: 'Sekúnd', value: countdown.seconds }
+		{ label: 'Dní', value: countdown.days, highlight: true },
+		{ label: 'Hodín', value: countdown.hours, highlight: false },
+		{ label: 'Minút', value: countdown.minutes, highlight: false }
 	]);
 </script>
 
@@ -48,12 +47,12 @@
 	<p class="mt-4 text-lg text-foreground/80 sm:text-xl">{formatEventDate(edition.eventDate)}</p>
 
 	{#if isUpcoming}
-		<ul class="mt-10 grid grid-cols-4 gap-2 sm:mx-auto sm:max-w-xl sm:gap-4">
-			{#each countdownUnits as unit, index (unit.label)}
+		<ul class="mt-10 grid grid-cols-3 gap-2 sm:mx-auto sm:max-w-xl sm:gap-4">
+			{#each countdownUnits as unit (unit.label)}
 				<li class="glassTile px-2 py-4 sm:py-5">
-					<!-- The seconds tile is green, so the ticking is the thing that catches the eye -->
+					<!-- The days tile is green. No tabular-nums: Space Grotesk's tabular "1" overlaps the next digit (e.g. "19"), and without a seconds tile nothing ticks fast enough to need it -->
 					<span
-						class="block font-heading text-3xl font-bold tabular-nums sm:text-4xl {index === 3
+						class="block font-heading text-3xl font-bold sm:text-4xl {unit.highlight
 							? 'text-primary'
 							: 'text-foreground'}">{unit.value}</span
 					>

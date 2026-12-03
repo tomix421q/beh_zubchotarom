@@ -14,7 +14,7 @@
 			{#each stats as stat (stat.id)}
 				<div class="rounded-lg border border-border bg-card p-4 text-center">
 					<dt class="text-sm text-muted-foreground">{stat.label}</dt>
-					<dd class="mt-1 text-3xl font-bold text-foreground tabular-nums">{stat.value}</dd>
+					<dd class="mt-1 text-3xl font-bold text-foreground">{stat.value}</dd>
 				</div>
 			{/each}
 		</dl>
