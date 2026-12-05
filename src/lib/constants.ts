@@ -9,5 +9,8 @@ export const LOGO_URL = '/logo2.png';
 // Background used until an image is uploaded in the admin
 export const BACKGROUND_IMAGE_URL = '/bg.jpg';
 
+// Public Umami dashboard with the site traffic, linked from the admin
+export const ANALYTICS_URL = 'https://umamii.zilka-tomas.com/share/IbbAiDQ529oJaVRd';
+
 // The first edition ever run; the edition number is counted from here
 export const FIRST_EDITION_YEAR = 2015;

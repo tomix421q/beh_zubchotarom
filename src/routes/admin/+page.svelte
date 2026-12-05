@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { Button } from '#lib/components/ui/button/index.js';
-	import { CalendarDays, Download, Handshake, Info, Mail, Palette, Route } from '@lucide/svelte';
-	import { SITE_NAME } from '../../lib/constants';
+	import { CalendarDays, ChartColumn, Download, Handshake, Info, Mail, Palette, Route } from '@lucide/svelte';
+	import { ANALYTICS_URL, SITE_NAME } from '../../lib/constants';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -21,6 +21,11 @@
 		<h1 class="text-2xl font-bold">Administrácia</h1>
 
 		<div class="flex items-center gap-2">
+			<Button href={ANALYTICS_URL} target="_blank" rel="noopener noreferrer" variant="outline">
+				<ChartColumn aria-hidden="true" />
+				Návštevnosť
+			</Button>
+
 			<!-- A plain link: the browser downloads the archive, no script is needed -->
 			<Button href={resolve('/admin/zaloha')} data-sveltekit-reload variant="outline">
 				<Download aria-hidden="true" />
