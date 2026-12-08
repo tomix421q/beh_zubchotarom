@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
 	CHART_HEIGHTS,
 	DEFAULT_CHART_HEIGHT,
+	chartHeightPx,
 	parseChartEmbedUrl,
 	parseChartHeight
 } from '#lib/utils/chartEmbed';
@@ -9,20 +10,26 @@ import {
 describe('chart heights', () => {
 	it('offers Nízka 300, Stredná 400 and Vysoká 600 px, with Stredná as the default', () => {
 		expect(CHART_HEIGHTS).toEqual([
-			{ value: 300, label: 'Nízka' },
-			{ value: 400, label: 'Stredná' },
-			{ value: 600, label: 'Vysoká' }
+			{ value: 'low', label: 'Nízka', px: 300 },
+			{ value: 'medium', label: 'Stredná', px: 400 },
+			{ value: 'high', label: 'Vysoká', px: 600 }
 		]);
-		expect(DEFAULT_CHART_HEIGHT).toBe(400);
+		expect(DEFAULT_CHART_HEIGHT).toBe('medium');
 	});
 
-	it('reads a submitted height and falls back to the default for anything else', () => {
-		expect(parseChartHeight('300')).toBe(300);
-		expect(parseChartHeight('600')).toBe(600);
-		expect(parseChartHeight(600)).toBe(600);
-		expect(parseChartHeight('450')).toBe(400);
-		expect(parseChartHeight('')).toBe(400);
-		expect(parseChartHeight(null)).toBe(400);
+	it('reads a submitted or stored height and falls back to the default for anything else', () => {
+		expect(parseChartHeight('low')).toBe('low');
+		expect(parseChartHeight('high')).toBe('high');
+		expect(parseChartHeight('600')).toBe('medium');
+		expect(parseChartHeight('')).toBe('medium');
+		expect(parseChartHeight(null)).toBe('medium');
+	});
+
+	it('gives the pixel height of a stored height, the default one for anything unknown', () => {
+		expect(chartHeightPx('low')).toBe(300);
+		expect(chartHeightPx('medium')).toBe(400);
+		expect(chartHeightPx('high')).toBe(600);
+		expect(chartHeightPx('huge')).toBe(400);
 	});
 });
 
@@ -42,6 +49,14 @@ describe('parseChartEmbedUrl', () => {
 			'(function(a){if(void 0!==a.data["datawrapper-height"]){}}))}();\n</script>';
 
 		expect(parseChartEmbedUrl(code)).toBe('https://datawrapper.dwcdn.net/t4fiQ/3/');
+	});
+
+	it('rejects the Datawrapper script embed, whole or as its bare script address', () => {
+		const code =
+			'<script type="text/javascript" defer src="https://datawrapper.dwcdn.net/t4fiQ/embed.js?v=14" charset="utf-8"></script>';
+
+		expect(parseChartEmbedUrl(code)).toBeNull();
+		expect(parseChartEmbedUrl('https://datawrapper.dwcdn.net/t4fiQ/embed.js?v=14')).toBeNull();
 	});
 
 	it('builds the Flourish embed address from the data-src of its default code', () => {
