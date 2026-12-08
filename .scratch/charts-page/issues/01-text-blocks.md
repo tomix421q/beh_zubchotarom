@@ -1,6 +1,6 @@
 # 01 Stránka V číslach s textovými blokmi
 
-Status: ready-for-agent
+Status: claimed
 Type: task
 Spec: `../spec.md`
 

@@ -1,6 +1,6 @@
 # 02 Vkladanie grafov do blokov
 
-Status: ready-for-agent
+Status: claimed
 Type: task
 Spec: `../spec.md`
 Blocked by: 01
