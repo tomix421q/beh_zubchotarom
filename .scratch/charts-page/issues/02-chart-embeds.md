@@ -1,6 +1,6 @@
 # 02 Vkladanie grafov do blokov
 
-Status: claimed
+Status: resolved
 Type: task
 Spec: `../spec.md`
 Blocked by: 01

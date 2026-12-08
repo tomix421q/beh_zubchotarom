@@ -1,6 +1,6 @@
 # 01 Stránka V číslach s textovými blokmi
 
-Status: claimed
+Status: resolved
 Type: task
 Spec: `../spec.md`
 
