@@ -19,12 +19,11 @@
 	let text = $state(untrack(() => value));
 	let height = $state(untrack(() => parseChartHeight(heightValue)));
 	const url = $derived(parseChartEmbedUrl(text));
-
-	// A successful save resets the form. The defaults follow what is entered, so the reset keeps the
-	// saved chart and height instead of emptying the field or jumping to the first height
 </script>
 
 <div class="flex flex-col gap-3">
+	<!-- A successful save resets the form. defaultValue follows what is entered, so the reset keeps the
+	 saved chart and height instead of emptying the field or jumping to the first height -->
 	<div class="grid gap-4 sm:grid-cols-[1fr_auto]">
 		<Field label="Kód alebo odkaz grafu (nepovinné)">
 			<textarea
