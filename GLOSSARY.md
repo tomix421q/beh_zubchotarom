@@ -51,3 +51,15 @@ _Avoid_: Mapa (ako názov stránky), Trasa ročníka
 **Trasa**:
 Trať jednej kategórie (napríklad Dospelí, Deti) s vlastnou stránkou `/trasy/[id]`: názov, krátky popis, nepovinná mapa (Mapy.cz alebo Google Maps), text a nepovinný súbor GPX na stiahnutie. Na stránke Trasy je to karta s náhľadom mapy. V kóde `Course`, v databáze tabuľka `GpxFile`, ktorá predtým držala len súbory GPX.
 _Avoid_: Súbor GPX (ako názov celej trasy), Route
+
+**V číslach**:
+Stránka `/v-cislach`, zoznam blokov v poradí, ktoré určí organizátor. Jedna pre celý web, nie je viazaná na ročník, lebo grafy porovnávajú ročníky medzi sebou. Nie sú to štatistiky ročníka (páry názov a hodnota v Info o ročníku) ani Návštevnosť (počty návštev webu v administrácii).
+_Avoid_: Štatistiky, Analytika, Grafy (ako názov stránky)
+
+**Blok**:
+Jedna položka stránky V číslach: nepovinný názov, nepovinný text a nepovinný graf pod ním. Musí mať aspoň text alebo graf. Blok len s textom slúži ako úvod alebo predel medzi grafmi.
+_Avoid_: Textový blok a graf ako dva rôzne druhy, sekcia
+
+**Graf**:
+Graf, ktorý organizátor vytvorí v externej bezplatnej službe (Datawrapper, Flourish, Looker Studio, Google Sheets) a do bloku vloží jeho kód alebo odkaz. Na webe sa zobrazí v jednej z troch výšok: Nízka, Stredná, Vysoká.
+_Avoid_: Štatistika, embed
