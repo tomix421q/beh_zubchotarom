@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ChartEmbed from '#lib/components/atoms/ChartEmbed.svelte';
 	import Seo from '#lib/components/atoms/Seo.svelte';
 	import { SITE_NAME } from '../../lib/constants';
 	import type { PageProps } from './$types';
@@ -31,6 +32,10 @@
 					<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 					{@html block.html}
 				</div>
+			{/if}
+
+			{#if block.chartUrl}
+				<ChartEmbed url={block.chartUrl} title={block.title ?? 'Graf'} height={block.chartHeight} />
 			{/if}
 		</section>
 	{/each}

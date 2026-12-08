@@ -35,8 +35,12 @@
 		<div>
 			<h2 class="text-lg font-semibold">Bloky stránky</h2>
 			<p class="text-sm text-muted-foreground">
-				Stránka V číslach je spoločná pre celý web. Každý blok má nepovinný názov a text a na webe
-				je vo vlastnej karte. Zobrazia sa v tomto poradí.
+				Stránka V číslach je spoločná pre celý web. Každý blok má nepovinný názov, text a graf a na
+				webe je vo vlastnej karte. Zobrazia sa v tomto poradí.
+			</p>
+			<p class="text-sm text-muted-foreground">
+				Grafy sa tvoria v bezplatných službách (Datawrapper, Flourish, Looker Studio, Google
+				Sheets), návod „Ako pridať graf“ nájdete pri úprave bloku.
 			</p>
 		</div>
 
@@ -48,7 +52,16 @@
 					<li
 						class="flex flex-col gap-3 rounded-xl border border-border p-3 sm:flex-row sm:items-center sm:justify-between"
 					>
-						<p class="min-w-0 font-semibold break-words">{block.preview}</p>
+						<div class="flex min-w-0 flex-wrap items-center gap-2">
+							<p class="min-w-0 font-semibold break-words">{block.preview}</p>
+							{#if block.hasChart}
+								<span
+									class="rounded-full bg-muted px-2.5 py-0.5 text-xs font-semibold text-muted-foreground"
+								>
+									Graf
+								</span>
+							{/if}
+						</div>
 
 						<form method="POST" use:enhance class="flex shrink-0 flex-wrap items-center gap-2">
 							<input type="hidden" name="id" value={block.id} />
@@ -91,7 +104,7 @@
 								formaction="?/deleteBlock"
 								size="sm"
 								title="Zmazať blok?"
-								description="Zmaže sa jeho názov aj text. Túto akciu nie je možné vrátiť."
+								description="Zmaže sa jeho názov, text aj graf. Túto akciu nie je možné vrátiť."
 							/>
 						</form>
 					</li>

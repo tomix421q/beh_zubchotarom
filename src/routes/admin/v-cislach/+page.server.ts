@@ -19,7 +19,13 @@ export const load: PageServerLoad = async ({ locals }) => {
 
 	const blocks = await listNumbersBlocks();
 
-	return { blocks: blocks.map((block) => ({ id: block.id, preview: numbersBlockPreview(block) })) };
+	return {
+		blocks: blocks.map((block) => ({
+			id: block.id,
+			preview: numbersBlockPreview(block),
+			hasChart: Boolean(block.chartUrl)
+		}))
+	};
 };
 
 export const actions: Actions = {

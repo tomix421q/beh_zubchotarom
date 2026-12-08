@@ -1,20 +1,32 @@
 import { toAllowedEmbedUrl, type EmbedService } from './embed';
 
-// A chart is shown at one of three fixed heights; the services' own height scripts are dropped
+// A chart is shown at one of three fixed heights; the services' own height scripts are dropped.
+// The value is what the database stores (NumbersBlock.chartHeight), px is the height on the page
 export const CHART_HEIGHTS = [
-	{ value: 300, label: 'Nízka' },
-	{ value: 400, label: 'Stredná' },
-	{ value: 600, label: 'Vysoká' }
+	{ value: 'low', label: 'Nízka', px: 300 },
+	{ value: 'medium', label: 'Stredná', px: 400 },
+	{ value: 'high', label: 'Vysoká', px: 600 }
 ] as const;
 
 export type ChartHeight = (typeof CHART_HEIGHTS)[number]['value'];
 
-export const DEFAULT_CHART_HEIGHT: ChartHeight = 400;
+// Stredná
+const DEFAULT_HEIGHT = CHART_HEIGHTS[1];
 
-// Reads a submitted height (e.g. a form value); anything that is not one of the fixed heights gives the default
+export const DEFAULT_CHART_HEIGHT: ChartHeight = DEFAULT_HEIGHT.value;
+
+// Anything that is not one of the fixed heights gives the default
+function findChartHeight(input: unknown) {
+	return CHART_HEIGHTS.find((height) => height.value === input) ?? DEFAULT_HEIGHT;
+}
+
+// Reads a submitted or stored height
 export function parseChartHeight(input: unknown): ChartHeight {
-	const value = Number(input);
-	return CHART_HEIGHTS.find((height) => height.value === value)?.value ?? DEFAULT_CHART_HEIGHT;
+	return findChartHeight(input).value;
+}
+
+export function chartHeightPx(height: string): number {
+	return findChartHeight(height).px;
 }
 
 // A new chart service is one more entry here; anything not listed is never framed
@@ -47,5 +59,14 @@ export function parseChartEmbedUrl(input: string): string | null {
 	const fromIframe = text.match(/<iframe\b[^>]*?\ssrc\s*=\s*["']([^"']+)["']/i)?.[1];
 	const address = (fromIframe ?? flourishEmbedAddress(text) ?? text).replaceAll('&amp;', '&');
 
-	return toAllowedEmbedUrl(address, CHART_SERVICES);
+	const url = toAllowedEmbedUrl(address, CHART_SERVICES);
+
+	// A script (e.g. Datawrapper's .../embed.js from "Embed with script") is not a page to frame
+	return url && !new URL(url).pathname.endsWith('.js') ? url : null;
 }
+
+// Shown in the admin when the pasted code is not a chart of an allowed service.
+// Datawrapper's default code is "Embed with script", which has no address to frame
+export const CHART_EMBED_ERROR =
+	'Toto nie je kód grafu z Datawrapper, Flourish, Looker Studio ani Google Sheets. ' +
+	'V Datawrapper vyberte kód „Responsive iframe“ alebo „Iframe“, nie „Embed with script“.';

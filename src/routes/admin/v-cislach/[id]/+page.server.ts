@@ -12,9 +12,9 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 
 	if (params.id === NEW_NUMBERS_BLOCK_ID) return { block: null };
 
-	const { id, title, html } = await findNumbersBlockById(params.id);
+	const { id, title, html, chartUrl, chartHeight } = await findNumbersBlockById(params.id);
 
-	return { block: { id, title, html } };
+	return { block: { id, title, html, chartUrl, chartHeight } };
 };
 
 export const actions: Actions = {
@@ -26,7 +26,10 @@ export const actions: Actions = {
 			params.id === NEW_NUMBERS_BLOCK_ID ? null : await findNumbersBlockById(params.id);
 
 		const result = readNumbersBlockForm(await request.formData());
-		if ('message' in result) return fail(400, { blockMessage: result.message });
+		// The entered values go back with the message, so nothing has to be typed again
+		if ('message' in result) {
+			return fail(400, { blockMessage: result.message, values: result.values });
+		}
 
 		if (existing) {
 			await prisma.numbersBlock.update({ where: { id: existing.id }, data: result.block });
