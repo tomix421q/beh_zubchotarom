@@ -25,11 +25,14 @@ describe('chart heights', () => {
 		expect(parseChartHeight(null)).toBe('medium');
 	});
 
-	it('gives the pixel height of a stored height, the default one for anything unknown', () => {
+	it('gives the pixel height of each height', () => {
 		expect(chartHeightPx('low')).toBe(300);
 		expect(chartHeightPx('medium')).toBe(400);
 		expect(chartHeightPx('high')).toBe(600);
-		expect(chartHeightPx('huge')).toBe(400);
+	});
+
+	it('shows an unknown stored height at the default height', () => {
+		expect(chartHeightPx(parseChartHeight('huge'))).toBe(400);
 	});
 });
 
@@ -74,6 +77,31 @@ describe('parseChartEmbedUrl', () => {
 			'<div class="flourish-embed" data-src="story/1234567"><script src="https://public.flourish.studio/resources/embed.js"></script></div>';
 
 		expect(parseChartEmbedUrl(code)).toBe('https://flo.uri.sh/story/1234567/embed');
+	});
+
+	it('turns a Flourish public share link into its embed address', () => {
+		expect(parseChartEmbedUrl('https://public.flourish.studio/visualisation/29601929/')).toBe(
+			'https://flo.uri.sh/visualisation/29601929/embed'
+		);
+		expect(parseChartEmbedUrl('https://public.flourish.studio/visualisation/29601929')).toBe(
+			'https://flo.uri.sh/visualisation/29601929/embed'
+		);
+		expect(parseChartEmbedUrl('  https://public.flourish.studio/story/1234567/  ')).toBe(
+			'https://flo.uri.sh/story/1234567/embed'
+		);
+	});
+
+	it('rejects Flourish public links that are not a visualisation or story', () => {
+		expect(
+			parseChartEmbedUrl('https://public.flourish.studio/resources/made_with_flourish.svg')
+		).toBeNull();
+		expect(
+			parseChartEmbedUrl('https://public.flourish.studio/visualisation/29601929/thumbnail')
+		).toBeNull();
+		expect(parseChartEmbedUrl('http://public.flourish.studio/visualisation/29601929/')).toBeNull();
+		expect(
+			parseChartEmbedUrl('https://public.flourish.studio.evil.com/visualisation/29601929/')
+		).toBeNull();
 	});
 
 	it('takes the iframe address of a Flourish iframe code, not its credit image', () => {

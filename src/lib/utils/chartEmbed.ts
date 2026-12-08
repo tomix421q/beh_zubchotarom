@@ -25,7 +25,8 @@ export function parseChartHeight(input: unknown): ChartHeight {
 	return findChartHeight(input).value;
 }
 
-export function chartHeightPx(height: string): number {
+// The height is parsed with parseChartHeight where it comes in (form, database)
+export function chartHeightPx(height: ChartHeight): number {
 	return findChartHeight(height).px;
 }
 
@@ -48,6 +49,15 @@ function flourishEmbedAddress(text: string): string | undefined {
 	return dataSrc && `https://flo.uri.sh/${dataSrc}/embed`;
 }
 
+// Flourish's share link https://public.flourish.studio/visualisation/<id>/ is a page around the chart,
+// not the chart itself; the chart of the same id is framed from https://flo.uri.sh/<kind>/<id>/embed
+function flourishShareLinkAddress(text: string): string | undefined {
+	const kindAndId = text.match(
+		/^https:\/\/public\.flourish\.studio\/((?:visualisation|story)\/\d+)\/?(?:[?#].*)?$/i
+	)?.[1];
+	return kindAndId && `https://flo.uri.sh/${kindAndId}/embed`;
+}
+
 // The admin pastes a chart service's whole embed code or the bare address. Only the chart address is kept;
 // anything that is not an https embed address of an allowed service is rejected, so no other site can be framed
 export function parseChartEmbedUrl(input: string): string | null {
@@ -57,7 +67,12 @@ export function parseChartEmbedUrl(input: string): string | null {
 	// Only the src of the <iframe> is kept; scripts, styles and other attributes are dropped.
 	// &amp; is how & is written inside HTML
 	const fromIframe = text.match(/<iframe\b[^>]*?\ssrc\s*=\s*["']([^"']+)["']/i)?.[1];
-	const address = (fromIframe ?? flourishEmbedAddress(text) ?? text).replaceAll('&amp;', '&');
+	const address = (
+		fromIframe ??
+		flourishEmbedAddress(text) ??
+		flourishShareLinkAddress(text) ??
+		text
+	).replaceAll('&amp;', '&');
 
 	const url = toAllowedEmbedUrl(address, CHART_SERVICES);
 

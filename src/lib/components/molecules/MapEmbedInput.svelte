@@ -16,9 +16,12 @@
 
 <div class="flex flex-col gap-3">
 	<Field {label}>
+		<!-- A successful save resets the form; defaultValue follows what is entered, so the reset keeps
+		 the saved map instead of emptying the field and deleting the map on the next save -->
 		<textarea
 			{name}
 			bind:value={text}
+			defaultValue={text}
 			rows="3"
 			placeholder="Vložte kód na vloženie mapy (Zdieľať → Vložiť mapu) z Mapy.cz alebo Google Maps, alebo len adresu z src"
 			class="inputNormalize h-auto"></textarea>

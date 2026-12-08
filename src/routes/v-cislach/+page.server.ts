@@ -1,6 +1,6 @@
 import { listNumbersBlocks } from '../../lib/server/numbersBlocks';
 import { sanitizeInfoHtml } from '../../lib/server/sanitizeInfoHtml';
-import { parseChartEmbedUrl } from '../../lib/utils/chartEmbed';
+import { parseChartEmbedUrl, parseChartHeight } from '../../lib/utils/chartEmbed';
 import type { PageServerLoad } from './$types';
 
 // The blocks are one list for the whole site, not tied to an edition.
@@ -15,7 +15,7 @@ export const load: PageServerLoad = async () => {
 			title,
 			html: html ? sanitizeInfoHtml(html) : null,
 			chartUrl: chartUrl ? parseChartEmbedUrl(chartUrl) : null,
-			chartHeight
+			chartHeight: parseChartHeight(chartHeight)
 		}))
 	};
 };

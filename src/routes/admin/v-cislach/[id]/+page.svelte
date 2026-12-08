@@ -34,7 +34,7 @@
 			href: 'https://flourish.studio/',
 			steps: [
 				'Vpravo hore kliknite na Export & publish a potom na Publish to share and embed.',
-				'Skopírujte ponúknutý kód na vloženie (funguje predvolený kód aj kód iframe).',
+				'Skopírujte ponúknutý kód na vloženie (funguje predvolený kód, kód iframe aj odkaz na zdieľanie).',
 				'Priehľadné pozadie: v nastaveniach Layout vypnite Background color.'
 			]
 		},
@@ -126,8 +126,8 @@
 						<li>Vložte ho do poľa „Kód alebo odkaz grafu“, vyberte výšku a uložte.</li>
 					</ol>
 					<p>
-						Graf musí byť verejný, inak ho návštevníci webu neuvidia. Ak služba ponúka tmavú alebo
-						priehľadnú tému, zvoľte ju. Názvy tlačidiel sú z anglického rozhrania služieb.
+						Graf musí byť verejný, inak ho návštevníci webu neuvidia. Názvy tlačidiel sú z
+						anglického rozhrania služieb.
 					</p>
 
 					{#each CHART_GUIDES as guide (guide.name)}
