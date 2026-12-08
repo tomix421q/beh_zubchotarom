@@ -33,7 +33,7 @@ export function parseSiteUrl(value: string | undefined): string | undefined {
 	return url.origin;
 }
 
-// Public pages listed in the sitemap; edition pages are added from the database
+// Public pages listed in the sitemap; edition and route pages are added from the database
 export const STATIC_SITEMAP_PATHS = [
 	'/',
 	'/rocniky',
@@ -50,8 +50,16 @@ export function buildEditionDescription(edition: EditionSummary): string {
 	return `${edition.editionNumber}. ročník bežeckých pretekov ${SITE_NAME} – ${formatEventDate(edition.eventDate)} v obci ${EVENT_LOCALITY} na Orave. Propozície, registrácia, trasy a výsledky.`;
 }
 
-export function buildSitemapXml(origin: string, editionYears: number[]): string {
-	const paths = [...STATIC_SITEMAP_PATHS, ...editionYears.map((year) => `/rocnik/${year}`)];
+export function buildSitemapXml(
+	origin: string,
+	editionYears: number[],
+	courseIds: number[] = []
+): string {
+	const paths = [
+		...STATIC_SITEMAP_PATHS,
+		...editionYears.map((year) => `/rocnik/${year}`),
+		...courseIds.map((id) => `/trasy/${id}`)
+	];
 	const urls = paths.map((path) => `\t<url><loc>${new URL(path, origin).href}</loc></url>`);
 
 	return [

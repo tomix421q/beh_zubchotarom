@@ -45,5 +45,9 @@ Príbeh klubu a zakladateľov, jeden text spoločný pre celý web. Nie je to Ko
 _Avoid_: About, Klub
 
 **Trasy**:
-Stránka `/trasy` s textom, nepovinnou mapou (Mapy.cz alebo Google Maps) a súbormi GPX na stiahnutie do hodiniek. Jedna pre celý web, nie je viazaná na ročník. Súbory GPX sú plochý zoznam s názvom, popisom a poradím; vekové kategórie organizátor opíše v názve alebo v texte. Stará tabuľka `Route` (trasy ročníka) sa už nepoužíva a ostáva v databáze len kvôli produkčnej DB.
+Stránka `/trasy` s nepovinným úvodným textom a kartami jednotlivých trás. Jedna pre celý web, nie je viazaná na ročník. Stará tabuľka `Route` (trasy ročníka) sa už nepoužíva a ostáva v databáze len kvôli produkčnej DB.
 _Avoid_: Mapa (ako názov stránky), Trasa ročníka
+
+**Trasa**:
+Trať jednej kategórie (napríklad Dospelí, Deti) s vlastnou stránkou `/trasy/[id]`: názov, krátky popis, nepovinná mapa (Mapy.cz alebo Google Maps), text a nepovinný súbor GPX na stiahnutie. Na stránke Trasy je to karta s náhľadom mapy. V kóde `Course`, v databáze tabuľka `GpxFile`, ktorá predtým držala len súbory GPX.
+_Avoid_: Súbor GPX (ako názov celej trasy), Route

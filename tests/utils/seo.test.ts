@@ -50,6 +50,13 @@ describe('buildSitemapXml', () => {
 		expect(xml).toContain(`<loc>${origin}/rocnik/2025</loc>`);
 	});
 
+	it('lists the page of each route', () => {
+		const xml = buildSitemapXml(origin, [2026], [3, 7]);
+
+		expect(xml).toContain(`<loc>${origin}/trasy/3</loc>`);
+		expect(xml).toContain(`<loc>${origin}/trasy/7</loc>`);
+	});
+
 	it('never lists the admin', () => {
 		expect(buildSitemapXml(origin, [2026])).not.toContain('/admin');
 	});

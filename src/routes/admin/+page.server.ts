@@ -16,7 +16,7 @@ import type { Actions, PageServerLoad } from './$types';
 export const load: PageServerLoad = async ({ locals }) => {
 	requireAdmin(locals);
 
-	const [editionCount, currentEdition, photoCount, sponsorCount, gpxCount, settings] =
+	const [editionCount, currentEdition, photoCount, sponsorCount, courseCount, settings] =
 		await Promise.all([
 			prisma.edition.count(),
 			prisma.edition.findFirst({
@@ -25,7 +25,7 @@ export const load: PageServerLoad = async ({ locals }) => {
 			}),
 			prisma.photo.count(),
 			prisma.sponsor.count(),
-			prisma.gpxFile.count(),
+			prisma.course.count(),
 			prisma.siteSetting.findUnique({ where: { id: 1 } })
 		]);
 
@@ -34,9 +34,8 @@ export const load: PageServerLoad = async ({ locals }) => {
 		currentEdition,
 		photoCount,
 		sponsorCount,
-		gpxCount,
+		courseCount,
 		hasAbout: Boolean(settings?.aboutHtml),
-		hasRoutesText: Boolean(settings?.routesHtml || settings?.routesMapUrl),
 		hasContact: Boolean(settings?.contactHtml || settings?.contactMapUrl)
 	};
 };

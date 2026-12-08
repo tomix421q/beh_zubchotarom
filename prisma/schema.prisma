@@ -62,9 +62,9 @@ model SiteSetting {
   contactHtml        String?
   // Text of the O nás page (the story of the club and its founders), written in the admin editor
   aboutHtml          String?
-  // Text of the Trasy page, written in the admin editor
+  // Intro text of the Trasy page above the route cards, written in the admin editor
   routesHtml         String?
-  // Map embed address (Mapy.cz or Google Maps) shown above the Trasy text
+  // No longer used: each route has its own map now (Course.mapUrl). Kept so the production database needs no reset
   routesMapUrl       String?
   // Google Maps embed address shown under the contact text
   contactMapUrl      String?
@@ -73,14 +73,22 @@ model SiteSetting {
   backgroundImageUrl String?
 }
 
-// GPX files offered for download on the Trasy page; one list shared by all editions
-model GpxFile {
+// A route of the Trasy page, one per category (e.g. adults, children), with its own page; one list shared by all editions.
+// Stored in the GpxFile table, which held only the GPX files before each route got its own map and text
+model Course {
   id          Int     @id @default(autoincrement())
   name        String
+  // Short text on the route's card
   description String?
-  // An uploaded file (/uploads/...) or an external https link
-  url         String
+  // The GPX file: an uploaded file (/uploads/...) or an external https link
+  gpxUrl      String? @map("url")
+  // Map embed address (Mapy.cz or Google Maps), from parseMapEmbedUrl
+  mapUrl      String?
+  // Text of the route's page, written in the admin editor
+  html        String?
   order       Int     @default(0)
+
+  @@map("GpxFile")
 }
 
 // Sponsors are one global list shared by all editions

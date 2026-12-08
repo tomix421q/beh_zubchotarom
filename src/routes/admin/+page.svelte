@@ -1,7 +1,16 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { Button } from '#lib/components/ui/button/index.js';
-	import { CalendarDays, ChartColumn, Download, Handshake, Info, Mail, Palette, Route } from '@lucide/svelte';
+	import {
+		CalendarDays,
+		ChartColumn,
+		Download,
+		Handshake,
+		Info,
+		Mail,
+		Palette,
+		Route
+	} from '@lucide/svelte';
 	import { ANALYTICS_URL, SITE_NAME } from '../../lib/constants';
 	import type { PageProps } from './$types';
 
@@ -91,11 +100,9 @@
 			<Route class="size-8 text-primary" aria-hidden="true" />
 			<div>
 				<h2 class="text-lg font-semibold">Trasy</h2>
-				<p class="text-sm text-muted-foreground">Mapa, text a súbory GPX na stiahnutie.</p>
+				<p class="text-sm text-muted-foreground">Trasy kategórií s mapou, popisom a súborom GPX.</p>
 			</div>
-			<p class="mt-auto text-sm">
-				{data.hasRoutesText ? 'Text alebo mapa vyplnené' : 'Text zatiaľ prázdny'} · súborov GPX: {data.gpxCount}
-			</p>
+			<p class="mt-auto text-sm">Trás: {data.courseCount}</p>
 		</a>
 
 		<a href={resolve('/admin/o-nas')} class={tileClass}>

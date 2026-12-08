@@ -15,7 +15,7 @@ const TABLES: Record<Prisma.ModelName, () => Promise<unknown[]>> = {
 	SiteSetting: () => prisma.siteSetting.findMany(),
 	Sponsor: () => prisma.sponsor.findMany(),
 	Photo: () => prisma.photo.findMany(),
-	GpxFile: () => prisma.gpxFile.findMany()
+	Course: () => prisma.course.findMany()
 };
 
 // Deletes uploads that nothing in the database refers to: images removed from a text, images uploaded in
