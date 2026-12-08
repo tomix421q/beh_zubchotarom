@@ -37,7 +37,7 @@ Obrázok v texte umiestnený vľavo alebo vpravo, okolo ktorého tečie text. Pl
 _Avoid_: Float, zarovnanie textu
 
 **Rozcestník**:
-Úvodná stránka administrácie `/admin` s dlaždicami vedúcimi na jednotlivé časti (Ročníky, Vzhľad, Sponzori, Trasy, O nás, Kontakt).
+Úvodná stránka administrácie `/admin` s dlaždicami vedúcimi na jednotlivé časti (Ročníky, Vzhľad, Sponzori, Trasy, V číslach, O nás, Kontakt).
 _Avoid_: Dashboard, prehľad
 
 **O nás**:

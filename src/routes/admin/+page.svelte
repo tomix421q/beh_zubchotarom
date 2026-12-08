@@ -4,6 +4,7 @@
 	import {
 		CalendarDays,
 		ChartColumn,
+		ChartLine,
 		Download,
 		Handshake,
 		Info,
@@ -103,6 +104,17 @@
 				<p class="text-sm text-muted-foreground">Trasy kategórií s mapou, popisom a súborom GPX.</p>
 			</div>
 			<p class="mt-auto text-sm">Trás: {data.courseCount}</p>
+		</a>
+
+		<a href={resolve('/admin/v-cislach')} class={tileClass}>
+			<ChartLine class="size-8 text-primary" aria-hidden="true" />
+			<div>
+				<h2 class="text-lg font-semibold">V číslach</h2>
+				<p class="text-sm text-muted-foreground">
+					Stránka s grafmi a textami, ktoré porovnávajú ročníky.
+				</p>
+			</div>
+			<p class="mt-auto text-sm">Blokov: {data.numbersBlockCount}</p>
 		</a>
 
 		<a href={resolve('/admin/o-nas')} class={tileClass}>
