@@ -25,6 +25,12 @@ Organizátor vloží do bloku embed kód alebo odkaz grafu z externej služby a 
 - **Pravidlo bloku:** blok musí mať text alebo graf (rozšíriť kontrolu z 01).
 - **Verejná stránka:** iframe pod textom bloku, na celú šírku karty, v zaoblenom ráme, s pevnou výškou podľa voľby, `loading="lazy"`, `title` = názov bloku, inak „Graf“.
 - **Admin zoznam:** náhľad bloku bez názvu a textu = „Graf bez názvu“ (už z 01), prípadne značka, že blok má graf.
+- **Návod na pridanie grafu (admin):** pri poli grafu v `/admin/v-cislach/[id]` rozbaľovací návod „Ako pridať graf“ (natívny `<details>`/`<summary>`, funguje na mobile aj klávesnicou, žiadny nový zdieľaný komponent). Obsah:
+  - krátky postup: vytvor graf v službe → zverejni (Publish) → skopíruj embed kód alebo odkaz → vlož sem → vyber výšku → ulož,
+  - pre každú povolenú službu (Datawrapper, Flourish, Looker Studio, Google Sheets) 1–3 kroky, kde v jej rozhraní nájsť embed kód / odkaz (overiť podľa skutočného rozhrania, poznámky v `chart-embeds-notes.md` od agenta utility), s odkazom na službu (`target="_blank" rel="noopener"`),
+  - tip na tmavú/priehľadnú tému a upozornenie, že graf musí byť verejný (inak sa návštevníkom nezobrazí).
+  - Na admin zozname `/admin/v-cislach` jedna veta s odkazom na návod (napr. „Grafy sa tvoria v bezplatných službách, návod nájdeš pri úprave bloku“).
+  - Texty krátke, po slovensky, štýl `prose prose-invert` alebo `text-foreground/80`.
 
 ## Akceptačné kritériá
 
@@ -35,5 +41,8 @@ Organizátor vloží do bloku embed kód alebo odkaz grafu z externej služby a 
 - [ ] Mapy na Trasy a Kontakt fungujú ako predtým (existujúce testy `mapEmbed` prejdú).
 - [ ] Na mobile (375 px) graf nepretečie z karty.
 - [ ] Testy utility (každá služba, Flourish `data-src`, Datawrapper so skriptom, odmietnutia) sú v `tests/utils/` vedľa `mapEmbed.test.ts` a importujú cez alias `#lib/...`.
+- [ ] Pri poli grafu je rozbaľovací návod „Ako pridať graf“ s krokmi pre každú povolenú službu; na mobile (375 px) nepretečie.
 
 ## Comments
+
+- 2026-12-08: majiteľ chce v admine návod na pridávanie grafov. Namiesto tooltipu (v projekte nie je komponent, na mobile sa zle číta dlhší postup) rozbaľovací `<details>` pri poli grafu.
