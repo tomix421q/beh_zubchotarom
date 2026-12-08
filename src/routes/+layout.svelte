@@ -1,5 +1,6 @@
 <script lang="ts">
 	import './../lib/styles/layout.css';
+	import appleTouchIcon from '#lib/assets/apple-touch-icon.png';
 	import favicon from '#lib/assets/favicon.svg';
 	import AdminCorner from '#lib/components/organism/AdminCorner.svelte';
 	import BackgroundMedia from '#lib/components/organism/BackgroundMedia.svelte';
@@ -21,7 +22,9 @@
 </script>
 
 <svelte:head>
-	<link rel="icon" href={favicon} />
+	<link rel="icon" type="image/svg+xml" href={favicon} />
+	<!-- iOS ignores SVG icons on the home screen -->
+	<link rel="apple-touch-icon" href={appleTouchIcon} />
 </svelte:head>
 
 <!-- isolate keeps the fixed background behind the page content but inside this wrapper -->
