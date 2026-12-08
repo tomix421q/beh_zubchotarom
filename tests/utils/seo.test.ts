@@ -57,6 +57,10 @@ describe('buildSitemapXml', () => {
 		expect(xml).toContain(`<loc>${origin}/trasy/7</loc>`);
 	});
 
+	it('lists the V číslach page even before it has any blocks', () => {
+		expect(buildSitemapXml(origin, [])).toContain(`<loc>${origin}/v-cislach</loc>`);
+	});
+
 	it('never lists the admin', () => {
 		expect(buildSitemapXml(origin, [2026])).not.toContain('/admin');
 	});

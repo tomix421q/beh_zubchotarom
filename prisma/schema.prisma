@@ -104,6 +104,20 @@ model Sponsor {
   isMain  Boolean @default(false)
 }
 
+// A block of the V číslach page: an optional title, text and chart, shown in this order. One list for the whole site,
+// not tied to an edition, because the charts compare editions with each other. A block needs a text or a chart
+model NumbersBlock {
+  id          Int     @id @default(autoincrement())
+  order       Int     @default(0)
+  title       String?
+  // Text above the chart, written in the admin editor
+  html        String?
+  // Chart embed address from an allowed chart service
+  chartUrl    String?
+  // "low", "medium" or "high", the fixed height of the chart
+  chartHeight String  @default("medium")
+}
+
 model Photo {
   id       Int     @id @default(autoincrement())
   url      String

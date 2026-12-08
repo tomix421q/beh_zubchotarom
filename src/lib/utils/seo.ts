@@ -40,6 +40,7 @@ export const STATIC_SITEMAP_PATHS = [
 	'/propozicie',
 	'/registracia',
 	'/trasy',
+	'/v-cislach',
 	'/kontakt',
 	'/o-nas'
 ] as const;
